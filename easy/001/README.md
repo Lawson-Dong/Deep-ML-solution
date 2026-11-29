@@ -44,3 +44,5 @@ $$
 ## 4. Reflection
 
 I use `@` for matrix multiplication in PyTorch. Here, `a_t @ b_t` gives one dot product per matrix row. The `*` operator performs element-wise multiplication.
+
+I should distinguish between 2-D × 2-D and 2-D × 1-D multiplication. When weights are stored as a 2-D row matrix of shape `(1, D)`, I need to transpose them before multiplying by an input matrix of shape `(N, D)`. When the weights are a 1-D tensor of shape `(D,)`, PyTorch's `@` operator treats them as a column vector for multiplication and returns a 1-D result, so no explicit transpose is needed. More generally, two 2-D tensors only require transposition if their existing shapes or intended orientation call for it.

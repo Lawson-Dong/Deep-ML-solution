@@ -43,3 +43,5 @@ The bias gradient is the same sum without the factor $x_i$. Autograd computes bo
 ## 4. Reflection
 
 I need to pay more attention to object attribute access and data structures in PyTorch. In particular, a custom nn.Module is not necessarily indexable like nn.Sequential; its layers must be accessed using their declared attribute names, such as model.linear_layer.weight. I also need to distinguish nn.Parameter, Tensor, Python lists, and scalar values, and carefully track tensor shapes to avoid unintended broadcasting during loss computation. The distinction between in-place methods such as copy_() and fill_(), as well as parameter extraction using detach(), flatten(), tolist(), and item(), is important for writing reliable PyTorch code.
+
+I can also refer back to this implementation as a reference for manually initializing neural network weights and biases using `torch.no_grad()`, `copy_()`, and `fill_()`.
